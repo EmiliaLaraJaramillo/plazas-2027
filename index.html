@@ -1,81 +1,151 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nombre del Restaurante</title>
-  <link rel="stylesheet" href="./css/styles.css">
-  <!-- Se puede incluir un archivo JavaScript para funciones básicas si es necesario - Usar o quitar -->
-  <script src="./js/main.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plazas 2027</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#111}
+  .wrap{max-width:760px;margin:0 auto}
+  header{padding:40px 20px 16px}
+  h1{margin:0;font-size:28px;font-weight:600;letter-spacing:-.5px}
+  header p{margin:8px 0 0;color:#777;font-size:14px}
+  .filters{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);padding:12px 20px;border-bottom:1px solid #eee}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid #ddd;background:#fff;color:#333;padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+  .chip.on{background:#111;border-color:#111;color:#fff}
+  .chip .n{opacity:.5;margin-left:4px}
+  main{padding:4px 20px 48px}
+  .row{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #eee}
+  .idx{color:#bbb;font-size:13px;width:22px;text-align:right;flex-shrink:0}
+  .info{flex:1;min-width:0}
+  .name{font-size:17px;font-weight:600}
+  .meta{margin-top:4px;font-size:13px;color:#888;display:flex;flex-wrap:wrap;gap:4px 12px}
+  .prov{color:#111;font-weight:500}
+  .code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:20px;font-weight:600;flex-shrink:0;min-width:64px;text-align:right}
+  .copy{flex-shrink:0;border:1px solid #111;background:#fff;color:#111;font-size:14px;font-weight:500;padding:9px 14px;border-radius:8px;cursor:pointer;font-family:inherit;min-width:96px}
+  .copy:hover{background:#111;color:#fff}
+  .copy.done{background:#111;color:#fff}
+  @media (max-width:560px){
+    .row{flex-wrap:wrap}
+    .idx{display:none}
+    .info{flex-basis:100%}
+    .code{text-align:left;flex:1}
+  }
+</style>
 </head>
 <body>
-  <!-- Menú de navegación (presente en todas las páginas) -->
-  <header>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="menu.html">Menú</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
+<header><div class="wrap">
+  <h1>Plazas 2027</h1>
+  <p>Toca “Copiar” y el código queda listo para pegar donde quieras.</p>
+</div></header>
+<div class="filters"><div class="wrap chips" id="chips"></div></div>
+<main><div class="wrap" id="list"></div></main>
 
-  <!-- Secciones: POR HACER: Tras probar las imágenes, añadir al CSS animaciones de desplazamiento -->
-  <main>
-    <!-- Primera sección: Imagen grande con nombre y eslogan -->
-    <section class="hero">
-      <!-- Imagen de fondo o principal (se puede utilizar CSS para colocar el texto sobre la imagen) -->
-      <img src="./img/restaurante.jpg" alt="Imagen del Restaurante">
-      <div class="hero-text">
-        <h1>Nombre del Restaurante</h1>
-        <p>El sabor que inspira tu día</p>
-      </div>
-    </section>
+<script>
+var D = [
+ ["958","Imbabura","Ambuquí","3h 42min","A","5"],
+ ["960","Imbabura","Carpuela","3h 30min","A","5"],
+ ["2863","Chimborazo","CS de Guamote","4h 30min","A","4"],
+ ["1524","Napo","Cotundo","3h 37min","A","6"],
+ ["974","Imbabura","Chalguayaco","3h 30min","PS","5"],
+ ["1519","Napo","Archidona","3h 40min","B","4"],
+ ["2802","Napo","Muyuna","3h 58min","A","9"],
+ ["1535","Napo","Misahuallí","4h 21min","A","7"],
+ ["1522","Napo","Sardinas de Jondachi","3h 21min","Puesto de salud","3"],
+ ["1525","Napo","San Pablo de Ushpayacu","3h 50min","A","9"],
+ ["1530","Napo","Shandia","4h 21min","A","1"],
+ ["1974","Sucumbíos","Lumbaqui","4h 30min","A","8"],
+ ["1534","Napo","Ahuano","5h 10min","A","9"],
+ ["1731","Pichincha","Pacto","3h 12min","A","4"],
+ ["1686","Pichincha","Los Bancos","3h 10min","B","2"],
+ ["1523","Napo","Wawa Sumaco","4h 8min","A","6"],
+ ["2029","Orellana","Loreto","5h 46min","B","2"],
+ ["1952","Sucumbíos","Santa Cecilia","5h 47min","","4"],
+ ["1973","Sucumbíos","Cascales","5h 18min","B","3"],
+ ["1962","Sucumbíos","Sevilla","5h 51min","A","2"],
+ ["127","Bolívar","Llullundongo","4h 2min","","3"],
+ ["154","Bolívar","Cachisagua","4h 6min","","1"],
+ ["240","Carchi","Martha de Cuba","4h 39min","","1"],
+ ["242","Carchi","Huaca","4h 37min","","2"],
+ ["244","Carchi","Pusir Grande","3h 36min","PS","1"],
+ ["247","Carchi","Los Andes","3h 55min","","2"],
+ ["251","Carchi","Piartal","4h 31min","","1"],
+ ["254","Carchi","Chitán de Navarrete","","","1"],
+ ["297","Cotopaxi","Sarahuasi","","","1"],
+ ["368","Chimborazo","Tzalarón","","","1"],
+ ["381","Chimborazo","San Miguel de Quera","","","1"],
+ ["383","Chimborazo","Pucará Quinche","","","2"],
+ ["387","Chimborazo","Bashalán","","","1"],
+ ["399","Chimborazo","Llucud","","","1"],
+ ["400","Chimborazo","Quimiag","","","1"],
+ ["412","Chimborazo","Sicalpa Viejo","","","1"],
+ ["450","Chimborazo","El Altar","","","1"],
+ ["448","Chimborazo","Nabuzo","","","1"],
+ ["456","Chimborazo","Chocaví","","","1"],
+ ["1487","Morona Santiago","Santiago","","A","14"],
+ ["1488","Morona Santiago","San José de Morona","","","2"],
+ ["1494","Morona Santiago","Yaupi","","A","6"],
+ ["1497","Morona Santiago","Yaapi","","Puesto de salud","5"],
+ ["64305","Morona Santiago","San Carlos de Limón","","Puesto de salud","4"],
+ ["1436","Morona Santiago","Kashpaim","","A","4"],
+ ["1503","Morona Santiago","Ipiak","","Puesto de salud","4"],
+ ["1504","Morona Santiago","Wampuik","","A","6"]
+];
+var COLORS = {"Imbabura":"#1f5fd1","Chimborazo":"#8a3ffc","Napo":"#0f8a5f","Sucumbíos":"#d1661f","Pichincha":"#c41d5b","Orellana":"#a07a00","Bolívar":"#00809d","Carchi":"#5a6b10","Cotopaxi":"#b5401e","Morona Santiago":"#3d4fa8"};
+var current = "Todas";
 
-    <!-- Segunda sección: Platos principales -->
-    <section class="destacados">
-      <h2>Platos Principales</h2>
-      <div class="platos">
-        <article class="plato">
-          <img src="./img/plato1.jpg" alt="Plato 1">
-          <h3>Plato 1</h3>
-        </article>
-        <article class="plato">
-          <img src="./img/plato2.jpg" alt="Plato 2">
-          <h3>Plato 2</h3>
-        </article>
-        <article class="plato">
-          <img src="./img/plato3.jpg" alt="Plato 3">
-          <h3>Plato 3</h3>
-        </article>
-        <article class="plato">
-          <img src="./img/plato4.jpg" alt="Plato 4">
-          <h3>Plato 4</h3>
-        </article>
-      </div>
-      <!-- Botón que redirige a la página con el menú completo -->
-      <button onclick="window.location.href='menu.html'">Ver Menú Completo</button>
-    </section>
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-    <!-- Tercera sección: Mapa de ubicación y datos de contacto -->
-    <section class="contacto-ubicacion">
-      <h2>Encuéntranos</h2>
-      <div class="mapa">
-        <!-- Se puede integrar un mapa real o utilizar una imagen de mapa ficticio -->
-        <!-- POR HACER: El objetivo es llegar a usar una vista embebida de Google Maps -->
-        <img src="./img/mapa.jpg" alt="Mapa de Ubicación">
-      </div>
-      <div class="datos-contacto">
-        <p><strong>Dirección:</strong> Calle Ficticia 123, Ciudad, País</p>
-        <p><strong>Nombre:</strong> Nombre del Restaurante</p>
-        <p><strong>Teléfono:</strong> +593 12 345 6789</p>
-      </div>
-    </section>
-  </main>
+function copyText(t, btn){
+  function ok(){btn.textContent="✓ Copiado";btn.classList.add("done");
+    clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent="Copiar";btn.classList.remove("done")},1600)}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.top="-1000px";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.focus();ta.select();ta.setSelectionRange(0,t.length);
+    var r=false;try{r=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);
+    if(r)ok();else window.prompt("Copia el código:",t);
+  }
+  try{
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fallback)}
+    else fallback();
+  }catch(e){fallback()}
+}
 
-  <!-- Pie de página con derechos de autor, como suele haber en la mayoría de los sitios web -->
-  <footer>
-    <p>&copy; 2025 Nombre del Restaurante. Todos los derechos reservados.</p>
-  </footer>
+function renderChips(){
+  var counts={};D.forEach(function(r){counts[r[1]]=(counts[r[1]]||0)+1});
+  var provs=[];D.forEach(function(r){if(provs.indexOf(r[1])<0)provs.push(r[1])});
+  var h='<button class="chip'+(current==="Todas"?" on":"")+'" data-p="Todas">Todas<span class="n">'+D.length+'</span></button>';
+  provs.forEach(function(p){h+='<button class="chip'+(current===p?" on":"")+'" data-p="'+esc(p)+'">'+esc(p)+'<span class="n">'+counts[p]+'</span></button>'});
+  document.getElementById("chips").innerHTML=h;
+}
+
+function renderList(){
+  var h="";
+  D.forEach(function(r,i){
+    if(current!=="Todas"&&r[1]!==current)return;
+    var meta='<span class="prov">'+esc(r[1])+'</span>';
+    if(r[3])meta+='<span>⏱ '+esc(r[3])+'</span>';
+    if(r[4])meta+='<span>Tipo: '+esc(r[4])+'</span>';
+    if(r[5])meta+='<span>Plazas: '+esc(r[5])+'</span>';
+    h+='<div class="row" style="--c:'+(COLORS[r[1]]||"#555")+'">'+
+       '<div class="idx">'+(i+1)+'</div>'+
+       '<div class="info"><div class="name">'+esc(r[2])+'</div><div class="meta">'+meta+'</div></div>'+
+       '<div class="code">'+esc(r[0])+'</div>'+
+       '<button class="copy" data-code="'+esc(r[0])+'">Copiar</button></div>';
+  });
+  document.getElementById("list").innerHTML=h;
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button"):null;if(!b)return;
+  if(b.classList.contains("copy"))copyText(b.getAttribute("data-code"),b);
+  else if(b.classList.contains("chip")){current=b.getAttribute("data-p");renderChips();renderList()}
+});
+renderChips();renderList();
+</script>
 </body>
 </html>
