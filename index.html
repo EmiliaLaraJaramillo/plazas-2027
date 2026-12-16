@@ -27,6 +27,7 @@
   .copy{flex-shrink:0;border:1px solid #111;background:#fff;color:#111;font-size:14px;font-weight:500;padding:9px 14px;border-radius:8px;cursor:pointer;font-family:inherit;min-width:96px}
   .copy:hover{background:#111;color:#fff}
   .copy.done{background:#111;color:#fff}
+  .row.top{background:#fff4e0;border-left:4px solid #e08a00;padding-left:12px;padding-right:12px}
   @media (max-width:560px){
     .row{flex-wrap:wrap}
     .idx{display:none}
@@ -124,13 +125,16 @@ function renderChips(){
 
 function renderList(){
   var h="";
-  D.forEach(function(r,i){
+  var order=D.map(function(r,i){return [r,i]});
+  order=order.slice(10).concat(order.slice(0,10));
+  order.forEach(function(o){
+    var r=o[0],i=o[1];
     if(current!=="Todas"&&r[1]!==current)return;
     var meta='<span class="prov">'+esc(r[1])+'</span>';
     if(r[3])meta+='<span>⏱ '+esc(r[3])+'</span>';
     if(r[4])meta+='<span>Tipo: '+esc(r[4])+'</span>';
     if(r[5])meta+='<span>Plazas: '+esc(r[5])+'</span>';
-    h+='<div class="row" style="--c:'+(COLORS[r[1]]||"#555")+'">'+
+    h+='<div class="row'+(i<10?" top":"")+'" style="--c:'+(COLORS[r[1]]||"#555")+'">'+
        '<div class="idx">'+(i+1)+'</div>'+
        '<div class="info"><div class="name">'+esc(r[2])+'</div><div class="meta">'+meta+'</div></div>'+
        '<div class="code">'+esc(r[0])+'</div>'+
