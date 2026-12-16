@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nombre del Restaurante</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <!-- Se puede incluir un archivo JavaScript para funciones básicas si es necesario - Usar o quitar -->
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <!-- Menú de navegación (presente en todas las páginas) -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Secciones: POR HACER: Tras probar las imágenes, añadir al CSS animaciones de desplazamiento -->
+  <main>
+    <!-- Primera sección: Imagen grande con nombre y eslogan -->
+    <section class="hero">
+      <!-- Imagen de fondo o principal (se puede utilizar CSS para colocar el texto sobre la imagen) -->
+      <img src="./img/restaurante.jpg" alt="Imagen del Restaurante">
+      <div class="hero-text">
+        <h1>Nombre del Restaurante</h1>
+        <p>El sabor que inspira tu día</p>
+      </div>
+    </section>
+
+    <!-- Segunda sección: Platos principales -->
+    <section class="destacados">
+      <h2>Platos Principales</h2>
+      <div class="platos">
+        <article class="plato">
+          <img src="./img/plato1.jpg" alt="Plato 1">
+          <h3>Plato 1</h3>
+        </article>
+        <article class="plato">
+          <img src="./img/plato2.jpg" alt="Plato 2">
+          <h3>Plato 2</h3>
+        </article>
+        <article class="plato">
+          <img src="./img/plato3.jpg" alt="Plato 3">
+          <h3>Plato 3</h3>
+        </article>
+        <article class="plato">
+          <img src="./img/plato4.jpg" alt="Plato 4">
+          <h3>Plato 4</h3>
+        </article>
+      </div>
+      <!-- Botón que redirige a la página con el menú completo -->
+      <button onclick="window.location.href='menu.html'">Ver Menú Completo</button>
+    </section>
+
+    <!-- Tercera sección: Mapa de ubicación y datos de contacto -->
+    <section class="contacto-ubicacion">
+      <h2>Encuéntranos</h2>
+      <div class="mapa">
+        <!-- Se puede integrar un mapa real o utilizar una imagen de mapa ficticio -->
+        <!-- POR HACER: El objetivo es llegar a usar una vista embebida de Google Maps -->
+        <img src="./img/mapa.jpg" alt="Mapa de Ubicación">
+      </div>
+      <div class="datos-contacto">
+        <p><strong>Dirección:</strong> Calle Ficticia 123, Ciudad, País</p>
+        <p><strong>Nombre:</strong> Nombre del Restaurante</p>
+        <p><strong>Teléfono:</strong> +593 12 345 6789</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página con derechos de autor, como suele haber en la mayoría de los sitios web -->
+  <footer>
+    <p>&copy; 2025 Nombre del Restaurante. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
